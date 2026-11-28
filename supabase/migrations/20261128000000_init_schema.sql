@@ -128,10 +128,17 @@ begin
   on conflict (item_id, member_id) do update set quantity = excluded.quantity, active = true, created_at = now();
   return jsonb_build_object(
     'item_title', it.title,
+    'item_details', it.details,
+    'item_price', it.price_text,
+    'section', it.section,
     'claimer_name', me.name,
     'quantity', p_quantity,
     'item_quantity', it.quantity,
     'was_update', existing is not null,
+    'total_count', (select count(*) from public.items where not archived),
+    'claimed_count', (
+      select count(*) from public.items i where not i.archived
+        and (select coalesce(sum(c.quantity),0) from public.claims c where c.item_id = i.id and c.active) >= i.quantity),
     'recipients', (
       select coalesce(jsonb_agg(jsonb_build_object('email', m.email, 'name', m.name, 'role', m.role)), '[]'::jsonb)
       from public.members m where m.notify and m.active and m.id <> me.id
