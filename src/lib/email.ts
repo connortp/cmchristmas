@@ -1,17 +1,21 @@
 import { Resend } from "resend";
 import { adminClaimEmail, familyClaimEmail, type ClaimEmailData } from "./emailTemplates";
 
-type Recipient = { email: string; name: string; role: "admin" | "family" };
+type Recipient = { email: string; name: string; role: "admin" | "family"; unsubscribe_token: string };
 type ClaimResult = ClaimEmailData & { was_update: boolean; recipients: Recipient[] };
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cmchristmas.com";
 const FROM = process.env.EMAIL_FROM ?? "Christmas List <list@cmchristmas.com>";
 
 export function buildClaimEmails(r: ClaimResult) {
-  return r.recipients.map((to) => ({
-    to: to.email,
-    ...(to.role === "admin" ? adminClaimEmail(to.name, SITE) : familyClaimEmail(r, to.name, SITE)),
-  }));
+  return r.recipients.map((to) => {
+    const unsub = `${SITE}/unsubscribe?t=${to.unsubscribe_token}`;
+    return {
+      to: to.email,
+      headers: { "List-Unsubscribe": `<${unsub}>` },
+      ...(to.role === "admin" ? adminClaimEmail(to.name, SITE, unsub) : familyClaimEmail(r, to.name, SITE, unsub)),
+    };
+  });
 }
 
 export async function sendClaimEmails(r: ClaimResult) {

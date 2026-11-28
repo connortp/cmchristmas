@@ -8,7 +8,7 @@ const site = "https://cmchristmas.com";
 const fam = familyClaimEmail(
   { item_title: "Peak Design Mobile Tripod", item_details: "Black. Currently on sale.", item_price: "$63.80 (was $79.95)", section: "connor",
     claimer_name: "Grandma Jo", quantity: 1, item_quantity: 1, claimed_count: 7, total_count: 28 },
-  "Aunt Sue", site);
+  "Aunt Sue", site, site + "/unsubscribe?t=demo");
 writeFileSync(`${out}/family-claim.html`, fam.html);
 writeFileSync(`${out}/admin-claim.html`, adminClaimEmail("Madeline", site).html);
 writeFileSync(`${out}/supabase-magic-link-template.html`, supabaseSignInTemplate());

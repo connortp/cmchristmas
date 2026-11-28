@@ -21,18 +21,35 @@ const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, s
 export const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
+/** "Hi Aunt Sue," or "Hi there," when we don't know a name yet (pre-listed emails). */
+export function greeting(name: string | null | undefined) {
+  const n = (name ?? "").trim();
+  return `Hi ${n ? esc(n) : "there"},`;
+}
+
 export function button(href: string, label: string) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 4px"><tr><td style="border-radius:12px;background:${C.pine}">
   <a href="${href}" style="display:inline-block;padding:15px 28px;font-family:${SANS};font-size:16px;font-weight:600;color:${C.cream};text-decoration:none;border-radius:12px">${label}</a>
 </td></tr></table>`;
 }
 
-export function shell(opts: { preheader: string; eyebrow: string; heading: string; body: string; footer?: string; siteUrl: string }) {
-  const { preheader, eyebrow, heading, body, siteUrl } = opts;
+export function shell(opts: {
+  preheader: string;
+  eyebrow: string;
+  heading: string;
+  body: string;
+  footer?: string;
+  siteUrl: string;
+  unsubscribeUrl?: string;
+}) {
+  const { preheader, eyebrow, heading, body, siteUrl, unsubscribeUrl } = opts;
+  const unsub = unsubscribeUrl
+    ? ` &middot; <a href="${unsubscribeUrl}" style="color:${C.muted};text-decoration:underline">Stop these emails</a>`
+    : "";
   const footer =
-    opts.footer ??
-    `You're getting this because you're on Connor &amp; Madeline's family Christmas list.<br>
-     <a href="${siteUrl}" style="color:${C.muted};text-decoration:underline">cmchristmas.com</a>`;
+    (opts.footer ??
+      `You're getting this because you're on Connor &amp; Madeline's family Christmas list.<br>
+     <a href="${siteUrl}" style="color:${C.muted};text-decoration:underline">cmchristmas.com</a>`) + unsub;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
@@ -81,7 +98,7 @@ export type ClaimEmailData = {
 
 const forWhom = { both: "Connor &amp; Madeline", madeline: "Madeline", connor: "Connor" };
 
-export function familyClaimEmail(d: ClaimEmailData, toName: string, siteUrl: string) {
+export function familyClaimEmail(d: ClaimEmailData, toName: string, siteUrl: string, unsubscribeUrl?: string) {
   const qty = d.item_quantity > 1 ? `${d.quantity} of ${d.item_quantity}` : null;
   const left = d.total_count - d.claimed_count;
   const card = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 6px;border:1px solid ${C.line};border-radius:16px;background:#ffffff">
@@ -102,7 +119,8 @@ export function familyClaimEmail(d: ClaimEmailData, toName: string, siteUrl: str
     preheader: `Cross it off: ${d.claimer_name} has it covered. ${left} gifts still open.`,
     eyebrow: "Gift claimed",
     heading: "Cross this one off!",
-    body: `Hi ${esc(toName)},<br><b style="color:${C.ink}">${esc(d.claimer_name)}</b> just claimed a gift from the list, so you can skip this one.
+    unsubscribeUrl,
+    body: `${greeting(toName)}<br><b style="color:${C.ink}">${esc(d.claimer_name)}</b> just claimed a gift from the list, so you can skip this one.
       ${card}
       <p style="margin:18px 0 0">That's <b style="color:${C.ink}">${d.claimed_count} of ${d.total_count}</b> gifts spoken for, with <b style="color:${C.ink}">${left}</b> still up for grabs.</p>
       ${button(siteUrl, "See what's still open")}
@@ -110,18 +128,19 @@ export function familyClaimEmail(d: ClaimEmailData, toName: string, siteUrl: str
   });
   const text = `${d.claimer_name} just claimed "${d.item_title}" from Connor & Madeline's list, so you can cross it off.
 ${d.claimed_count} of ${d.total_count} gifts are spoken for. See what's still open: ${siteUrl}
-Shh! Keep it a surprise.`;
+Shh! Keep it a surprise.${unsubscribeUrl ? `\n\nStop these emails: ${unsubscribeUrl}` : ""}`;
   return { subject, html, text };
 }
 
-export function adminClaimEmail(toName: string, siteUrl: string) {
+export function adminClaimEmail(toName: string, siteUrl: string, unsubscribeUrl?: string) {
   const subject = "🤫 Someone just claimed a gift from your list";
   const html = shell({
     siteUrl,
     preheader: "Our lips are sealed. That's all we can say!",
     eyebrow: "Psst",
     heading: "Someone's been shopping",
-    body: `Hi ${esc(toName)},<br>Someone in the family just claimed a gift from your list.
+    unsubscribeUrl,
+    body: `${greeting(toName)}<br>Someone in the family just claimed a gift from your list.
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 6px"><tr>
         <td align="center" style="padding:30px 20px;border:2px dashed ${C.gold};border-radius:18px;background:${C.goldSoft}">
           <div style="font-size:46px;line-height:1">&#127873;</div>

@@ -167,3 +167,14 @@ begin
   on conflict (email) do nothing;
   return public.whoami();
 end $$;
+
+-- Mailing list (2026-11-28): pre-listed people get claim emails before signing up.
+-- pending = on the mailing list but hasn't signed in yet. Signing up (join_list) takes over the row.
+alter table public.members add column pending boolean not null default false;
+alter table public.members add column unsubscribe_token uuid not null default gen_random_uuid();
+create unique index if not exists members_unsubscribe_token_idx on public.members(unsubscribe_token);
+-- current_member / is_admin / is_family / whoami gained "and not m.pending".
+-- join_list: on conflict (email) do update set name = excluded.name, pending = false where members.pending.
+-- prelisted_name(): suggested name for the welcome step.
+-- unsubscribe(p_token uuid): sets notify = false, returns the email.
+-- claim_item recipients now include unsubscribe_token.

@@ -23,6 +23,7 @@ type Member = {
   role: "admin" | "family";
   notify: boolean;
   active: boolean;
+  pending: boolean;
 };
 
 const input =
@@ -311,13 +312,20 @@ function FamilyEditor({
     e.preventDefault();
     const { data, error } = await supabase
       .from("members")
-      .insert({ name: form.name.trim(), email: form.email.trim().toLowerCase(), phone: form.phone.trim() || null, role: form.role })
+      .insert({
+        name: form.name.trim(),
+        email: form.email.trim().toLowerCase(),
+        phone: form.phone.trim() || null,
+        role: form.role,
+        // Family added here go on the mailing list until they sign up and pick their own name.
+        pending: form.role === "family",
+      })
       .select()
       .single();
     if (error) return say(error.code === "23505" ? "That email is already on the list" : error.message);
     setMembers((m) => [...m, data]);
     setForm({ name: "", email: "", phone: "", role: "family" });
-    say(`Added ${data.name}`);
+    say(`Added ${data.name || data.email}`);
   }
 
   async function update(id: string, patch: Partial<Member>) {
@@ -331,10 +339,10 @@ function FamilyEditor({
       <form onSubmit={add} className="mb-8 rounded-2xl border border-line bg-paper p-5">
         <h2 className="font-display text-xl text-pine-900">Add someone</h2>
         <p className="mt-1 text-sm text-muted">
-          Anyone can join by signing in at cmchristmas.com, so you don&apos;t have to add people here. Use this to pre-add someone, fix a name, turn off someone&apos;s emails, or make someone an admin. Adding someone doesn&apos;t email them.
+          Anyone can join by signing in at cmchristmas.com. Family you add here go on the mailing list: they get &ldquo;gift claimed&rdquo; emails right away, and when they sign up their own name and settings take over. Adding someone doesn&apos;t send them anything.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-4">
-          <input required className={input} placeholder="Name (e.g. Grandma Jo)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          <input className={input} placeholder="Name (optional, e.g. Grandma Jo)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <input required type="email" className={input} placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           <input className={input} placeholder="Phone (optional, for texts later)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           <select className={input} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as Member["role"] })}>
@@ -350,8 +358,9 @@ function FamilyEditor({
           <div key={m.id} className={`flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 last:border-0 ${m.active ? "" : "opacity-50"}`}>
             <div className="min-w-0 flex-1">
               <p className="font-medium">
-                {m.name}{" "}
+                {m.name || <span className="text-muted">No name yet</span>}{" "}
                 {m.role === "admin" && <span className="ml-1 rounded-full bg-gold-50 px-2 py-0.5 text-xs text-[#7a5d16]">admin</span>}
+                {m.pending && <span className="ml-1 rounded-full bg-cream px-2 py-0.5 text-xs text-muted">mailing list · not signed up yet</span>}
               </p>
               <p className="truncate text-sm text-muted">
                 {m.email}
