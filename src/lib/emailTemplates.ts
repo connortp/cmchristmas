@@ -136,23 +136,39 @@ export function adminClaimEmail(toName: string, siteUrl: string) {
   return { subject, html, text };
 }
 
-/** Supabase "Magic Link" template. Uses Supabase's Go template variables. */
+/**
+ * Supabase auth email body, used for BOTH the "Magic Link" and "Confirm signup" templates
+ * (new people get Confirm signup, returning people get Magic Link). Body-only HTML with inline
+ * styles, using Supabase's Go template variables. Link first, code as a backup.
+ */
 export function supabaseSignInTemplate() {
   const link = "{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email";
-  return shell({
-    siteUrl: "{{ .SiteURL }}",
-    preheader: "Your sign-in code is {{ .Token }}",
-    eyebrow: "Sign in",
-    heading: "Here's your sign-in code",
-    body: `Type this code on the site to sign in:
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 8px"><tr>
-        <td align="center" style="padding:24px 12px;border:2px dashed ${C.gold};border-radius:18px;background:${C.goldSoft}">
-          <div class="code" style="font-family:'SF Mono',Menlo,Consolas,monospace;font-size:40px;font-weight:700;letter-spacing:12px;color:${C.pine};-webkit-user-select:all;user-select:all;cursor:text">{{ .Token }}</div>
-          <div style="font-family:${SANS};font-size:12px;color:#7a5d16;margin-top:10px">&#128203; Tap and hold the code to copy it (on a computer, double-click)</div>
+  return `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.bg}">Tap to sign in to Connor &amp; Madeline's Christmas list.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.bg}">
+<tr><td align="center" style="padding:32px 12px 40px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px">
+    <tr><td style="height:6px;line-height:6px;font-size:0;border-radius:20px 20px 0 0;background:${C.gold}">&nbsp;</td></tr>
+    <tr><td style="background:${C.pine};padding:30px 32px;text-align:left">
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${C.gold};font-weight:600">&#127876;&nbsp; Sign in</div>
+      <div style="font-family:Georgia,serif;font-size:20px;color:${C.cream};margin-top:8px">Connor &amp; Madeline's Christmas List</div>
+    </td></tr>
+    <tr><td style="background:${C.card};padding:36px 32px 32px;border-left:1px solid ${C.line};border-right:1px solid ${C.line}">
+      <h1 style="margin:0 0 14px;font-family:Georgia,serif;font-weight:normal;font-size:28px;line-height:1.2;color:${C.pine}">You're one tap away</h1>
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#454b46">Tap the button to sign in and see the list. No password needed.
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 6px"><tr><td style="border-radius:12px;background:${C.pine}">
+        <a href="${link}" style="display:inline-block;padding:16px 32px;font-family:Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;color:${C.cream};text-decoration:none;border-radius:12px">Sign in to the list &#127873;</a>
+      </td></tr></table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0"><tr>
+        <td style="padding:16px 18px;border:1px dashed ${C.gold};border-radius:14px;background:${C.goldSoft};font-size:14px;color:#5e4812">
+          Signing in on a different device? Use this code instead:
+          <div style="font-family:Menlo,Consolas,monospace;font-size:26px;font-weight:700;letter-spacing:6px;color:${C.pine};margin-top:6px;-webkit-user-select:all;user-select:all">{{ .Token }}</div>
         </td></tr></table>
-      <p style="margin:18px 0 0">Or skip the typing and tap the button:</p>
-      ${button(link, "Sign in to the list")}
-      <p style="margin:22px 0 0;font-size:13px;color:${C.muted}">The code works for one hour. If you didn't ask to sign in, you can ignore this email.</p>`,
-    footer: `Connor &amp; Madeline's family Christmas list &middot; <a href="{{ .SiteURL }}" style="color:${C.muted};text-decoration:underline">cmchristmas.com</a>`,
-  });
+      <p style="margin:22px 0 0;font-size:13px;color:${C.muted}">This link works for one hour. If you didn't ask to sign in, you can ignore this email.</p></div>
+    </td></tr>
+    <tr><td style="background:${C.cream};padding:22px 32px;border:1px solid ${C.line};border-top:0;border-radius:0 0 20px 20px;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:${C.muted};text-align:center">
+      <div style="font-size:16px;letter-spacing:6px;margin-bottom:6px">&#10052; &#127873; &#10052;</div>
+      Connor &amp; Madeline's family Christmas list &middot; cmchristmas.com
+    </td></tr>
+  </table>
+</td></tr></table>`;
 }

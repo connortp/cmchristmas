@@ -1,4 +1,4 @@
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f3ede2">Your sign-in code is {{ .Token }}</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f3ede2">Tap to sign in to Connor &amp; Madeline's Christmas list.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3ede2">
 <tr><td align="center" style="padding:32px 12px 40px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px">
@@ -8,18 +8,17 @@
       <div style="font-family:Georgia,serif;font-size:20px;color:#fbf7f0;margin-top:8px">Connor &amp; Madeline's Christmas List</div>
     </td></tr>
     <tr><td style="background:#fffdf9;padding:36px 32px 32px;border-left:1px solid #e8e1d4;border-right:1px solid #e8e1d4">
-      <h1 style="margin:0 0 14px;font-family:Georgia,serif;font-weight:normal;font-size:28px;line-height:1.2;color:#1c3a2a">Here's your sign-in code</h1>
-      <div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#454b46">Type this code on the site to sign in:
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 8px"><tr>
-        <td align="center" style="padding:24px 12px;border:2px dashed #c9a24a;border-radius:18px;background:#f8f1de">
-          <div style="font-family:Menlo,Consolas,monospace;font-size:36px;font-weight:700;letter-spacing:10px;color:#1c3a2a;-webkit-user-select:all;user-select:all">{{ .Token }}</div>
-          <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#7a5d16;margin-top:10px">&#128203; Tap and hold the code to copy it (on a computer, double-click)</div>
-        </td></tr></table>
-      <p style="margin:18px 0 0">Or skip the typing and tap the button:</p>
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 4px"><tr><td style="border-radius:12px;background:#1c3a2a">
-        <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email" style="display:inline-block;padding:15px 28px;font-family:Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;color:#fbf7f0;text-decoration:none;border-radius:12px">Sign in to the list</a>
+      <h1 style="margin:0 0 14px;font-family:Georgia,serif;font-weight:normal;font-size:28px;line-height:1.2;color:#1c3a2a">You're one tap away</h1>
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#454b46">Tap the button to sign in and see the list. No password needed.
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 6px"><tr><td style="border-radius:12px;background:#1c3a2a">
+        <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email" style="display:inline-block;padding:16px 32px;font-family:Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;color:#fbf7f0;text-decoration:none;border-radius:12px">Sign in to the list &#127873;</a>
       </td></tr></table>
-      <p style="margin:22px 0 0;font-size:13px;color:#6b716c">The code works for one hour. If you didn't ask to sign in, you can ignore this email.</p></div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0"><tr>
+        <td style="padding:16px 18px;border:1px dashed #c9a24a;border-radius:14px;background:#f8f1de;font-size:14px;color:#5e4812">
+          Signing in on a different device? Use this code instead:
+          <div style="font-family:Menlo,Consolas,monospace;font-size:26px;font-weight:700;letter-spacing:6px;color:#1c3a2a;margin-top:6px;-webkit-user-select:all;user-select:all">{{ .Token }}</div>
+        </td></tr></table>
+      <p style="margin:22px 0 0;font-size:13px;color:#6b716c">This link works for one hour. If you didn't ask to sign in, you can ignore this email.</p></div>
     </td></tr>
     <tr><td style="background:#fbf7f0;padding:22px 32px;border:1px solid #e8e1d4;border-top:0;border-radius:0 0 20px 20px;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:#6b716c;text-align:center">
       <div style="font-size:16px;letter-spacing:6px;margin-bottom:6px">&#10052; &#127873; &#10052;</div>
