@@ -329,9 +329,9 @@ function FamilyEditor({
   return (
     <>
       <form onSubmit={add} className="mb-8 rounded-2xl border border-line bg-paper p-5">
-        <h2 className="font-display text-xl text-pine-900">Invite someone</h2>
+        <h2 className="font-display text-xl text-pine-900">Add someone</h2>
         <p className="mt-1 text-sm text-muted">
-          Adding someone doesn&apos;t email them. Share the link to cmchristmas.com and they sign in with this email.
+          Anyone can join by signing in at cmchristmas.com, so you don&apos;t have to add people here. Use this to pre-add someone, fix a name, turn off someone&apos;s emails, or make someone an admin. Adding someone doesn&apos;t email them.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-4">
           <input required className={input} placeholder="Name (e.g. Grandma Jo)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />

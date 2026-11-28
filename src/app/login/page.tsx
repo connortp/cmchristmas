@@ -23,12 +23,6 @@ export default function LoginPage() {
     setBusy(true);
     setError(null);
     const clean = email.trim().toLowerCase();
-    const { data: invited } = await supabase.rpc("is_invited", { p_email: clean });
-    if (!invited) {
-      setBusy(false);
-      setError("That email isn't on the family list yet. Ask Connor or Madeline to add you.");
-      return;
-    }
     const { error } = await supabase.auth.signInWithOtp({
       email: clean,
       options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
@@ -58,7 +52,7 @@ export default function LoginPage() {
           <form onSubmit={sendCode}>
             <h1 className="mt-8 font-display text-3xl text-pine-900">Sign in</h1>
             <p className="mt-2 text-sm text-muted">
-              Enter the email Connor or Madeline invited. We&apos;ll email you a sign-in link and code. No password.
+              Enter your email and we&apos;ll send you a sign-in code. No password, no account to set up.
             </p>
             <input
               type="email"

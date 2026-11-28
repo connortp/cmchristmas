@@ -305,8 +305,8 @@ export default function ListView({ items, links, claims, viewer, handlers, signI
           <h3 className="text-center font-display text-2xl text-pine-900">Quick sign-in first</h3>
           <p className="mt-2 text-center text-sm text-muted">
             {prompt.reason === "link"
-              ? "Store links are for family on the list. Sign in with your email and we'll send you a code. No password needed."
-              : "So everyone knows who's getting what, sign in with your email first. We'll send you a code. No password needed."}
+              ? "Sign in with your email to see store links. We'll send you a code. No password or account setup."
+              : "So everyone knows who's getting what, sign in with your email first. We'll send you a code. No password or account setup."}
           </p>
           <Link
             href={signInHref}

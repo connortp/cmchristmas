@@ -154,3 +154,16 @@ begin
   if me.id is null then raise exception 'Not a member'; end if;
   update public.claims set active = false where item_id = p_item_id and member_id = me.id;
 end $$;
+
+-- Open sign-up (2026-11-28): anyone who signs in can add themselves as family.
+create or replace function public.join_list(p_name text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_email text := auth.jwt() ->> 'email';
+begin
+  if v_email is null or auth.uid() is null then raise exception 'Please sign in first'; end if;
+  if coalesce(trim(p_name), '') = '' then raise exception 'Please enter your name'; end if;
+  if length(trim(p_name)) > 60 then raise exception 'That name is a bit long'; end if;
+  insert into public.members (email, name, role) values (v_email::citext, trim(p_name), 'family')
+  on conflict (email) do nothing;
+  return public.whoami();
+end $$;
