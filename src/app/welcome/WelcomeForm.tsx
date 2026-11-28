@@ -4,9 +4,9 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { TreeIcon } from "@/components/ListView";
 
-export default function WelcomeForm({ email }: { email: string }) {
+export default function WelcomeForm({ email, suggestedName }: { email: string; suggestedName: string }) {
   const supabase = createClient();
-  const [name, setName] = useState("");
+  const [name, setName] = useState(suggestedName);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

@@ -8,5 +8,5 @@ export default async function WelcomePage() {
   const { viewer } = await getViewer();
   if (viewer.kind === "guest") redirect("/login");
   if (viewer.kind !== "uninvited") redirect("/");
-  return <WelcomeForm email={viewer.email} />;
+  return <WelcomeForm email={viewer.email} suggestedName={viewer.suggestedName ?? ""} />;
 }

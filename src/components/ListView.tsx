@@ -305,14 +305,14 @@ export default function ListView({ items, links, claims, viewer, handlers, signI
           <h3 className="text-center font-display text-2xl text-pine-900">Quick sign-in first</h3>
           <p className="mt-2 text-center text-sm text-muted">
             {prompt.reason === "link"
-              ? "Sign in with your email to see store links. We'll email you a link. No password or account setup."
-              : "So everyone knows who's getting what, sign in with your email first. We'll email you a link. No password or account setup."}
+              ? "Sign in with Google or your email to see store links. No password or account setup."
+              : "So everyone knows who's getting what, sign in first with Google or your email. No password or account setup."}
           </p>
           <Link
             href={signInHref}
             className="mt-6 block rounded-xl bg-pine-900 px-4 py-3 text-center font-medium text-cream hover:bg-pine-800"
           >
-            Sign in with email
+            Sign in
           </Link>
           <button onClick={() => setPrompt(null)} className="mt-2 w-full py-2 text-sm text-muted hover:text-ink">
             Keep browsing

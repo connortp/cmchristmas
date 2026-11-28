@@ -27,7 +27,7 @@ export type Me = {
 
 export type Viewer =
   | { kind: "guest" }
-  | { kind: "uninvited"; email: string }
+  | { kind: "uninvited"; email: string; suggestedName?: string }
   | { kind: "family"; me: NonNullable<Me> }
   | { kind: "admin"; me: NonNullable<Me> };
 
