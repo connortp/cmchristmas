@@ -294,6 +294,10 @@ export default function ListView({ items, links, claims, viewer, handlers, signI
 
         <footer className="mt-16 text-center text-sm text-muted">
           Made with <span className="text-berry">♥</span> for the family · Merry Christmas
+          <span className="mt-2 block text-xs">
+            <Link href="/privacy" className="hover:text-ink">Privacy</Link> ·{" "}
+            <Link href="/terms" className="hover:text-ink">Terms</Link>
+          </span>
         </footer>
       </main>
 

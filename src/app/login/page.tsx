@@ -149,6 +149,9 @@ export default function LoginPage() {
             </button>
           </form>
         )}
+        <p className="mt-6 text-center text-xs text-muted">
+          <Link href="/privacy" className="hover:text-ink">Privacy</Link> · <Link href="/terms" className="hover:text-ink">Terms</Link>
+        </p>
       </div>
     </div>
   );
