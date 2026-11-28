@@ -88,10 +88,25 @@ export default function LoginPage() {
               inputMode="numeric"
               autoComplete="one-time-code"
               value={code}
-              onChange={(e) => setCode(e.target.value)}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
               placeholder="Code"
               className="mt-6 w-full rounded-xl border border-line bg-white px-4 py-3 text-center text-2xl tracking-[0.4em] outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-700/15"
             />
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  const t = (await navigator.clipboard.readText()).replace(/\D/g, "");
+                  if (t) setCode(t);
+                  else setError("Nothing to paste. Copy the code from the email first.");
+                } catch {
+                  setError("Your browser blocked pasting. Tap and hold the box to paste instead.");
+                }
+              }}
+              className="mt-2 w-full rounded-xl border border-line py-2.5 text-sm font-medium text-pine-900 hover:bg-cream"
+            >
+              📋 Paste code
+            </button>
             {error && <p className="mt-3 text-sm text-berry">{error}</p>}
             <button
               disabled={busy || code.trim().length < 6 || code.trim().length > 10}

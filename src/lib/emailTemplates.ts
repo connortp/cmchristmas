@@ -147,7 +147,8 @@ export function supabaseSignInTemplate() {
     body: `Type this code on the site to sign in:
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 8px"><tr>
         <td align="center" style="padding:24px 12px;border:2px dashed ${C.gold};border-radius:18px;background:${C.goldSoft}">
-          <div class="code" style="font-family:'SF Mono',Menlo,Consolas,monospace;font-size:40px;font-weight:700;letter-spacing:12px;color:${C.pine}">{{ .Token }}</div>
+          <div class="code" style="font-family:'SF Mono',Menlo,Consolas,monospace;font-size:40px;font-weight:700;letter-spacing:12px;color:${C.pine};-webkit-user-select:all;user-select:all;cursor:text">{{ .Token }}</div>
+          <div style="font-family:${SANS};font-size:12px;color:#7a5d16;margin-top:10px">&#128203; Tap and hold the code to copy it (on a computer, double-click)</div>
         </td></tr></table>
       <p style="margin:18px 0 0">Or skip the typing and tap the button:</p>
       ${button(link, "Sign in to the list")}
