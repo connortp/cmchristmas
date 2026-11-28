@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-pine-950: #10241a;
+  --color-pine-900: #1c3a2a;
+  --color-pine-800: #24503a;
+  --color-pine-700: #2f6448;
+  --color-pine-100: #e3ece5;
+  --color-cream: #fbf7f0;
+  --color-paper: #fffdf9;
+  --color-ink: #1f2420;
+  --color-muted: #6b716c;
+  --color-line: #e8e1d4;
+  --color-berry: #a3243b;
+  --color-berry-700: #861b30;
+  --color-berry-50: #fbecee;
+  --color-gold: #c9a24a;
+  --color-gold-50: #f8f1de;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-cream);
+}
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.hero-bg {
+  background-color: var(--color-pine-900);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.08) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.07) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.06) 0 1.2px, transparent 1.8px),
+    radial-gradient(ellipse at top, #2a5a40 0%, transparent 60%);
+  background-size: 90px 90px, 60px 60px, 120px 120px, 100% 100%;
+}
+
+.claimed-ribbon {
+  background: repeating-linear-gradient(-45deg, var(--color-berry) 0 10px, var(--color-berry-700) 10px 20px);
+}
