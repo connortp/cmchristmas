@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { TreeIcon } from "@/components/ListView";
@@ -12,6 +12,11 @@ export default function LoginPage() {
   const [step, setStep] = useState<"email" | "code">("email");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("error") === "link")
+      setError("That sign-in link didn't work here (it may have opened in a different browser). Enter your email again and use the code instead.");
+  }, []);
 
   async function sendCode(e: React.FormEvent) {
     e.preventDefault();
@@ -77,19 +82,19 @@ export default function LoginPage() {
           <form onSubmit={verify}>
             <h1 className="mt-8 font-display text-3xl text-pine-900">Check your email</h1>
             <p className="mt-2 text-sm text-muted">
-              We sent a message to <b className="text-ink">{email}</b>. Tap the link in it, or type the code here.
+              We sent an email to <b className="text-ink">{email}</b>. Type the code from it below, or just tap the sign-in link in the email.
             </p>
             <input
               inputMode="numeric"
               autoComplete="one-time-code"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="123456"
+              placeholder="Code"
               className="mt-6 w-full rounded-xl border border-line bg-white px-4 py-3 text-center text-2xl tracking-[0.4em] outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-700/15"
             />
             {error && <p className="mt-3 text-sm text-berry">{error}</p>}
             <button
-              disabled={busy || code.trim().length < 6}
+              disabled={busy || code.trim().length < 6 || code.trim().length > 10}
               className="mt-4 w-full rounded-xl bg-pine-900 px-4 py-3 font-medium text-cream hover:bg-pine-800 disabled:opacity-60"
             >
               {busy ? "Checking…" : "Sign in"}
